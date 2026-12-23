@@ -20,14 +20,15 @@ local only.
 4. **GA questions are excluded** (only Q11+ ship); figure-dependent questions are
    skipped on purpose. A demo does not need a picture.
 
-## Current numbers (2026-11-24)
+## Current numbers (2026-12-24)
 ```
 corpus 155 questions (2024: 53, 2025: 53, 2026: 49)
-hit@1 0.70 | hit@3 0.80 | MRR 0.750 | 10 fixed queries
+hit@1 0.70 | hit@3 0.90 | MRR 0.800 | 10 fixed queries (one is out-of-corpus, so 0.90 is the ceiling)
+heldout.py: hit@1 9/12 | hit@3 11/12 | correctly empty 2/3
 ```
-Known miss: a paraphrase says "first derivative", the paper writes `f′(x*) = 0`.
-That's a vocabulary gap BM25 cannot close — it is the argument for embeddings,
-not a bug to paper over.
+`spell_out` in `bm25.py` turns `f′(x*) = 0` into words before tokenising. Known
+misses: "memoryless property" (concept wording, the argument for embeddings) and
+"best laptop for machine learning students" (a false hit past the coverage floor).
 
 ## How to run
 ```sh

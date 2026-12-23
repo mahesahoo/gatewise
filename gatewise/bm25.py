@@ -11,8 +11,22 @@ STOPWORDS = frozenset("a an the is are was were be been of to in on at for with 
                       "as if then than there their any all i my me we you your".split())
 
 
+# Papers write f′(x) = 0 where people type "first derivative is zero". Spell the
+# notation out before tokenising. Double prime must come before single prime.
+DERIVATIVE = re.compile(
+    r"[a-z](?P<primes>′′|″|′)\s*\([^()]*\)(?:\s*(?P<cmp>[=<>])\s*0(?![\d.]))?")
+SIGN = {"=": "zero", ">": "positive", "<": "negative"}
+
+
+def spell_out(text):
+    def words(m):
+        order = "first" if m["primes"] == "′" else "second"
+        return f"{m[0]} {order} derivative {SIGN.get(m['cmp'], '')} "
+    return DERIVATIVE.sub(words, text)
+
+
 def tokenise(text):
-    return [w for w in TOKEN.findall(text.lower()) if w not in STOPWORDS]
+    return [w for w in TOKEN.findall(spell_out(text.lower())) if w not in STOPWORDS]
 
 
 class BM25:

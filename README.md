@@ -10,14 +10,21 @@ No LLM, no API key, no runtime downloads. BM25 over the actual papers.
 
 ```
 hit@1  7/10  (0.70)
-hit@3  8/10  (0.80)
-MRR    0.750      ← 10 hand-written queries, `python eval.py` reproduces this
+hit@3  9/10  (0.90)
+MRR    0.800      ← 10 hand-written queries, `python eval.py` reproduces this
 ```
 
-The one miss in the top 3 is a vocabulary gap, not a ranking bug: the query says
-"first derivative is zero and the second derivative is positive", while the paper
-writes `f′(x*) = 0 and f″(x*) > 0`. BM25 cannot bridge that without embeddings —
-which is exactly why embeddings are the next step, not a rewrite.
+hit@3 was 0.80 until December 2026. The miss was a query saying "first derivative
+is zero", while the paper writes `f′(x*) = 0`. The index now spells that notation
+out in words. Since `eval.py` had already named that miss, the fix was also checked
+on 12 other queries (`python heldout.py`): hit@3 went from 10/12 to 11/12.
+
+`hit@k` counts all 10 queries. One of them is deliberately outside the corpus and
+correctly returns nothing, so 9/10 is the highest score possible.
+
+Known misses: "memoryless property of the exponential distribution" doesn't find
+the question that tests it, and an unrelated query that shares common words
+("best laptop for machine learning students") still returns results.
 
 ## What it is (and isn't)
 
@@ -86,13 +93,14 @@ gatewise/bm25.py       BM25, no dependencies
 gatewise/corpus.py     loader
 ask.py                 CLI: query in, cited matches out
 eval.py                hit@1, hit@3, MRR over 10 fixed queries
+heldout.py             15 more queries, used to check the notation fix
 app.py                 Streamlit demo
 ```
 
 ## Next
 
-- Embeddings as a second retriever, compared head-to-head on hit@3. The one
-  paraphrase miss above is the case for it.
+- Embeddings as a second retriever, compared head-to-head on hit@3. The
+  "memoryless property" miss above is the case for it.
 - Topic labels are keyword-mapped, not hand-checked: ~23% land in `general`.
 
 Built on official GATE Data Science & Artificial Intelligence papers (IIT Madras).

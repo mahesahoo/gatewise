@@ -9,7 +9,7 @@ import streamlit as st
 from gatewise.bm25 import BM25
 from gatewise.corpus import load
 
-EVAL = {"hit@1": "7/10", "hit@3": "8/10", "mrr": "0.750"}
+EVAL = {"hit@1": "7/10", "hit@3": "9/10", "mrr": "0.800"}
 
 EXAMPLES = [
     "chance of getting two or more heads when three coins are tossed",
