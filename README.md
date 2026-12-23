@@ -4,6 +4,8 @@ Ask a GATE DA question in plain English. Get the closest real past-year question
 back — with the year, question number, topic and the **official answer key** —
 and a measured hit rate on top.
 
+**[Try it live](https://gatewise.streamlit.app)**
+
 No LLM, no API key, no runtime downloads. BM25 over the actual papers.
 
 ```

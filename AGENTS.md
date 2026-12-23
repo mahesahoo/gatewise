@@ -43,6 +43,9 @@ streamlit run app.py
 `https://gate2027.iitm.ac.in/static/doc/download/` with the filenames listed in
 the README table, or `build_corpus.py` fails loudly.
 
+Live demo: https://gatewise.streamlit.app (Streamlit Community Cloud, since 2026-12-23).
+It runs `app.py` from `main`, so every push to `main` updates it.
+
 ## Decisions
 - **BM25, zero dependencies** (`gatewise/bm25.py`). 155 docs; a vector store would
   be decoration and would hide the baseline.
@@ -64,7 +67,6 @@ the README table, or `build_corpus.py` fails loudly.
   records. Tolerable; affects display, not retrieval.
 
 ## Next
-- Deploy `app.py` to Streamlit Community Cloud so the portfolio card can link a demo.
 - Embeddings as a second retriever, compared head-to-head on hit@3.
 - Hand-check the `general` topic labels, then rebuild the corpus.
 
